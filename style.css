@@ -990,7 +990,7 @@ h1, h2, h3 {
   }
 }
 
-@media (orientation: portrait) and (max-width: 75rem), (max-width: 35rem) {
+@media (orientation: portrait) and (max-width: 75rem) {
   .hero {
     grid-template-areas: "copy" "art" "actions";
     grid-template-columns: minmax(0, 1fr);
@@ -1067,5 +1067,25 @@ h1, h2, h3 {
     justify-content: start;
     gap: .4rem;
     font-size: .875rem;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 425px) and (max-width: 75rem) {
+  .hero h1 {
+    font-size: clamp(2.35rem, 9vw, 6rem);
+  }
+
+  .hero h1 em {
+    display: inline;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 45rem) {
+  .hero {
+    column-gap: clamp(.65rem, 3vw, 2rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 7.5vw, 3.35rem);
   }
 }
