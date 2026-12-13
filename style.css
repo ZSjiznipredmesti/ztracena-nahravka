@@ -90,10 +90,24 @@ button, select, input {
 
 .hero {
   display: grid;
+  grid-template-areas:
+    ".       art"
+    "copy    art"
+    "actions art"
+    ".       art";
   grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  column-gap: clamp(2rem, 5vw, 5rem);
   padding-top: clamp(2.5rem, 7vw, 6.25rem);
+}
+
+.hero-copy {
+  grid-area: copy;
+}
+
+.hero-actions {
+  grid-area: actions;
 }
 
 h1, h2, h3, p {
@@ -117,7 +131,7 @@ h1, h2, h3 {
   font-weight: 400;
 }
 
-.hero-copy p, .station > p:not(.station-label), #finale-puzzle > p:not(.station-label), .number-panel > p {
+.hero-copy p, .hero-actions p, .station > p:not(.station-label), #finale-puzzle > p:not(.station-label), .number-panel > p {
   max-width: 36ch;
   margin-top: 1.65rem;
   color: var(--muted);
@@ -161,6 +175,7 @@ h1, h2, h3 {
 }
 
 .hero-art {
+  grid-area: art;
   padding: .65rem;
   border: 1px solid var(--line);
   border-radius: .65rem;
@@ -966,17 +981,31 @@ h1, h2, h3 {
     min-height: 4rem;
   }
 
-  .hero, .game-layout {
+  .game-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero {
-    gap: 1.75rem;
-    padding-top: 2.5rem;
   }
 
   .progress {
     position: static;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 75rem), (max-width: 35rem) {
+  .hero {
+    grid-template-areas: "copy" "art" "actions";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 1rem;
+    padding-top: 2.5rem;
+  }
+
+  .hero-copy p {
+    max-width: none;
+    margin-top: 1rem;
+  }
+
+  .hero-actions .primary-button {
+    margin-top: 0;
   }
 }
 
