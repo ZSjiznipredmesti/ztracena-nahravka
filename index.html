@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e5">
+  <meta name="description" content="Hudební únikovka pro dvojice. Najděte ztracenou nahrávku a odhalte jejího interpreta.">
+  <title>Ztracená nahrávka – hudební únikovka</title>
+  <link rel="stylesheet" href="./style.css?v=20261213-2">
+  <script src="./script.js?v=20261212" defer></script>
+</head>
+<body>
+  <svg class="notation-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="note-whole" viewBox="0 0 32 44">
+      <path fill="currentColor" fill-rule="evenodd" d="M5 30c0-4 4.8-7 11-7s11 3 11 7-4.8 7-11 7S5 34 5 30Zm7-4c-2 2 3 9 6 9 4 0 1-8-2-10-1.6-1-3-.6-4 1Z"/>
+    </symbol>
+    <symbol id="note-half" viewBox="0 0 32 44">
+      <ellipse cx="13" cy="31" rx="8" ry="4.7" transform="rotate(-24 13 31)" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M20 30V6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="note-quarter" viewBox="0 0 32 44">
+      <ellipse cx="13" cy="31" rx="8" ry="4.9" transform="rotate(-24 13 31)" fill="currentColor"/>
+      <path d="M20 30V6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="note-eighth" viewBox="0 0 32 44">
+      <use href="#note-quarter" width="32" height="44"/>
+      <path fill="currentColor" d="M19 5h2c0 6 4 8 7 12 3 4 2 8 0 11 1-5-1-8-4-10-2-1.6-4-3-5-5Z"/>
+    </symbol>
+    <symbol id="rest-whole" viewBox="0 0 32 44">
+      <path d="M4 23h24" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M8 23h16v6H8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="rest-half" viewBox="0 0 32 44">
+      <path d="M4 23h24" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M8 17h16v6H8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="rest-quarter" viewBox="0 0 32 44">
+      <path fill="currentColor" d="M11 5c2 5 6 9 10 14l-6 7c-.8 2 1 4 4 7-4-2-7-2-7 1 0 2 2 4 4 5-6-1-9-5-8-8 1-2 3-3 6-2l-5-5 6-8c-2-4-4-7-4-11Z"/>
+    </symbol>
+    <symbol id="rest-eighth" viewBox="0 0 32 44">
+      <circle cx="11" cy="21" r="4" fill="currentColor"/>
+      <path d="M11 21c4 4 9 2 12-1l-7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        Hudební únikovka
+      </div>
+      <span class="audience">Hra pro dvojice</span>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section id="intro" aria-labelledby="intro-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="intro-title">Ztracená <em>nahrávka</em></h1>
+          <p>Z hudebního archivu zmizela důležitá nahrávka. Vyřešte šest úkolů, získejte šest tajných čísel a odemkněte ztracenou nahrávku. Nakonec odhalte jejího interpreta.</p>
+          <button type="button" class="primary-button" id="start-game">Začít pátrání</button>
+          <noscript><p>Ke spuštění hry povolte v prohlížeči JavaScript.</p></noscript>
+        </div>
+        <div class="hero-art">
+          <img src="./images/magnetofon.webp" width="1200" height="900"
+               alt="Páskový magnetofon se dvěma cívkami na stole v hudebním archivu">
+        </div>
+      </div>
+
+      <div class="intro-staff" aria-hidden="true"></div>
+      <ul class="game-facts" aria-label="Přehled hry">
+        <li><strong>6</strong><span>hudebních úkolů</span></li>
+        <li><strong>6</strong><span>tajných čísel</span></li>
+        <li><strong>45</strong><span>minut na hru</span></li>
+      </ul>
+    </section>
+
+    <section id="game" class="game" aria-labelledby="game-title" hidden>
+      <p class="preview-note" id="preview-note" hidden>Učitelský náhled · postup se neukládá</p>
+      <button type="button" class="back-button" id="back-to-intro">Zpět na úvod</button>
+      <div class="game-layout">
+        <div class="station" id="archive-station">
+          <p class="station-label">Úkol 1 z 6</p>
+          <h2 id="game-title" tabindex="-1">Hudební archiv</h2>
+          <p>U každého obrázku vyberte název hudebního nástroje a jeho skupinu. Potom zkontrolujte všech 15 odpovědí.</p>
+
+          <form id="archive-form" novalidate>
+            <div class="archive-grid" id="archive-grid"></div>
+            <button type="submit" class="primary-button" id="check-archive">Zkontrolovat přiřazení</button>
+            <p class="feedback" id="archive-feedback" role="status"></p>
+          </form>
+
+          <section class="number-panel" id="archive-number-panel" aria-labelledby="archive-number-title" hidden>
+            <h3 id="archive-number-title">Tajné číslo</h3>
+            <p id="archive-number-clue">Sečtěte čísla obrázků všech strunných nástrojů. Výsledek vydělte dvěma.</p>
+            <form id="archive-number-form" novalidate>
+              <label for="archive-number">Výsledek</label>
+              <input id="archive-number" name="archive-number" inputmode="numeric" autocomplete="off"
+                     aria-describedby="archive-number-clue" required>
+              <button type="submit" class="primary-button" id="check-archive-number">Ověřit tajné číslo</button>
+              <p class="feedback" id="archive-number-feedback" role="status"></p>
+            </form>
+            <button type="button" class="primary-button" id="open-rhythm" hidden>Přejít do Notového trezoru</button>
+          </section>
+        </div>
+        <div class="station" id="rhythm-station" hidden>
+          <button type="button" class="back-button station-back" id="open-archive">Zpět do Hudebního archivu</button>
+          <p class="station-label">Úkol 2 z 6</p>
+          <h2 id="rhythm-title" tabindex="-1">Notový trezor</h2>
+          <p>U každého zápisu sečtěte doby všech not a pomlk. Podle označení taktu rozhodněte, zda je zápis správný, nebo zda doby přebývají či chybějí.</p>
+
+          <form id="rhythm-form" novalidate>
+            <div class="rhythm-grid" id="rhythm-grid"></div>
+            <button type="submit" class="primary-button" id="check-rhythm">Zkontrolovat rytmy</button>
+            <p class="feedback" id="rhythm-feedback" role="status"></p>
+          </form>
+
+          <section class="number-panel" id="rhythm-number-panel" aria-labelledby="rhythm-number-title" hidden>
+            <h3 id="rhythm-number-title">Tajné číslo</h3>
+            <p id="rhythm-number-clue">Sečtěte čísla všech správně zapsaných taktů.</p>
+            <form id="rhythm-number-form" novalidate>
+              <label for="rhythm-number">Výsledek</label>
+              <input id="rhythm-number" name="rhythm-number" inputmode="numeric" autocomplete="off"
+                     aria-describedby="rhythm-number-clue" required>
+              <button type="submit" class="primary-button" id="check-rhythm-number">Ověřit tajné číslo</button>
+              <p class="feedback" id="rhythm-number-feedback" role="status"></p>
+            </form>
+            <button type="button" class="primary-button" id="open-recordings" hidden>Přejít na zvukové nahrávky</button>
+          </section>
+        </div>
+        <div class="station" id="recordings-station" hidden>
+          <button type="button" class="back-button station-back" id="back-to-rhythm">Zpět do Notového trezoru</button>
+          <p class="station-label">Úkol 3 z 6</p>
+          <h2 id="recordings-title" tabindex="-1">Ztracené zvukové nahrávky</h2>
+          <p>Poslechněte si pět ukázek a ke každé vyberte jednu charakteristiku. Každou charakteristiku použijte právě jednou.</p>
+
+          <form id="recordings-form" novalidate>
+            <div class="recordings-grid" id="recordings-grid"></div>
+            <p class="feedback" id="recordings-media-status" role="status"></p>
+            <button type="submit" class="primary-button" id="check-recordings" aria-describedby="recordings-media-status" disabled>Zkontrolovat přiřazení</button>
+            <p class="feedback" id="recordings-feedback" role="status"></p>
+          </form>
+
+          <section class="number-panel" id="recordings-number-panel" aria-labelledby="recordings-number-title" hidden>
+            <h3 id="recordings-number-title">Tajné číslo</h3>
+            <p id="recordings-number-clue">Vynásobte číslo nahrávky lidové písně číslem nahrávky rockové skladby.</p>
+            <form id="recordings-number-form" novalidate>
+              <label for="recordings-number">Výsledek</label>
+              <input id="recordings-number" name="recordings-number" inputmode="numeric" autocomplete="off"
+                     aria-describedby="recordings-number-clue" required>
+              <button type="submit" class="primary-button" id="check-recordings-number" aria-describedby="recordings-media-status">Ověřit tajné číslo</button>
+              <p class="feedback" id="recordings-number-feedback" role="status"></p>
+            </form>
+            <button type="button" class="primary-button" id="open-message" hidden>Přejít na rytmickou zprávu</button>
+          </section>
+        </div>
+        <div class="station" id="message-station" hidden>
+          <button type="button" class="back-button station-back" id="back-to-recordings">Zpět ke zvukovým nahrávkám</button>
+          <p class="station-label">Úkol 4 z 6</p>
+          <h2 id="message-title" tabindex="-1">Zachycená rytmická zpráva</h2>
+          <p>Krátký zvuk znamená tečku <strong aria-hidden="true">●</strong> a dlouhý čárku <strong aria-hidden="true">━</strong>. Delší pauza odděluje jednotlivá čísla. Podle klíče rozluštěte všech šest čísel v pořadí, v jakém zazní.</p>
+
+          <div class="message-player">
+            <div class="message-player-bar" role="group" aria-label="Přehrávač rytmické zprávy">
+              <button type="button" class="primary-button" id="play-message">Přehrát</button>
+              <button type="button" class="back-button" id="pause-message" disabled>Pozastavit</button>
+              <input id="message-position" type="range" min="0" max="0" step="0.1" value="0"
+                     aria-label="Pozice ve zprávě v sekundách">
+            </div>
+            <p class="feedback" id="message-playback-feedback" role="status"></p>
+          </div>
+
+          <section class="message-section" aria-labelledby="message-key-title">
+            <h3 id="message-key-title">Klíč k šifře</h3>
+            <dl class="message-key" id="message-key"></dl>
+          </section>
+
+          <form id="message-form" novalidate>
+            <fieldset class="message-answer">
+              <legend>Rozluštěná posloupnost</legend>
+              <div class="message-fields" id="message-fields"></div>
+            </fieldset>
+            <button type="submit" class="primary-button" id="check-message">Zkontrolovat posloupnost</button>
+            <p class="feedback" id="message-feedback" role="status"></p>
+          </form>
+
+          <section class="number-panel" id="message-number-panel" aria-labelledby="message-number-title" hidden>
+            <h3 id="message-number-title">Tajné číslo</h3>
+            <p id="message-number-clue">Sečtěte první a druhé číslo.</p>
+            <form id="message-number-form" novalidate>
+              <label for="message-number">Výsledek</label>
+              <input id="message-number" name="message-number" inputmode="numeric" autocomplete="off"
+                     aria-describedby="message-number-clue" required>
+              <button type="submit" class="primary-button" id="check-message-number">Ověřit tajné číslo</button>
+              <p class="feedback" id="message-number-feedback" role="status"></p>
+            </form>
+            <button type="button" class="primary-button" id="open-detective" hidden>Přejít na Hudebního detektiva</button>
+          </section>
+        </div>
+        <div class="station" id="detective-station" hidden>
+          <button type="button" class="back-button station-back" id="back-to-message">Zpět k rytmické zprávě</button>
+          <p class="station-label">Úkol 5 z 6</p>
+          <h2 id="detective-title" tabindex="-1">Hudební detektiv</h2>
+          <p>Zjistěte, kdo na co hraje. Každý hudebník má jeden nástroj a každý nástroj patří právě jednomu hudebníkovi. Čtěte indicie popořadě.</p>
+
+          <section class="detective-clues" aria-labelledby="detective-clues-title">
+            <h3 id="detective-clues-title">Indicie</h3>
+            <ol>
+              <li>Ema hraje na housle.</li>
+              <li>David hraje na jediný dechový nástroj v tabulce.</li>
+              <li>Podívejte se na nástroje, které ještě zbývají. Klára nehraje na kytaru ani na bicí.</li>
+              <li>Adam nehraje na kytaru. Který z posledních dvou nástrojů mu tedy patří?</li>
+              <li>Filip hraje na nástroj, který zůstal jako poslední.</li>
+            </ol>
+          </section>
+
+          <section class="detective-board" aria-labelledby="detective-board-title">
+            <h3 id="detective-board-title">Kdo na co hraje?</h3>
+            <p id="detective-board-guide">V každém řádku i sloupci má být právě jedna fajfka. Prvním stiskem označíte pole fajfkou, druhým křížkem a třetím ho vymažete. Křížky jsou dobrovolné.</p>
+            <p class="detective-scroll-hint">Posuňte tabulku do strany, abyste viděli všechny sloupce.</p>
+            <div class="detective-scroll" role="region" aria-label="Přiřazovací tabulka"
+                 aria-describedby="detective-board-guide" tabindex="0">
+              <table class="detective-table">
+                <thead>
+                  <tr id="detective-columns">
+                    <th scope="col" class="detective-person">Hudebník</th>
+                  </tr>
+                </thead>
+                <tbody id="detective-rows"></tbody>
+              </table>
+            </div>
+            <div class="detective-actions">
+              <button type="button" class="primary-button" id="check-detective">Zkontrolovat tabulku</button>
+              <button type="button" class="back-button" id="clear-detective">Vymazat tabulku</button>
+            </div>
+            <p class="feedback" id="detective-feedback" role="status"></p>
+          </section>
+
+          <section class="number-panel" id="detective-number-panel" aria-labelledby="detective-number-title" hidden>
+            <h3 id="detective-number-title">Tajné číslo</h3>
+            <form id="detective-number-form" novalidate>
+              <label for="detective-number">Sečtěte čísla nástrojů Adama, Emy, Kláry a Filipa.</label>
+              <input id="detective-number" name="detective-number" inputmode="numeric" autocomplete="off" required>
+              <button type="submit" class="primary-button" id="check-detective-numbers">Ověřit tajné číslo</button>
+              <p class="feedback" id="detective-number-feedback" role="status"></p>
+            </form>
+            <button type="button" class="primary-button" id="open-instrument-listening" hidden>Přejít na poslech nástrojů</button>
+          </section>
+        </div>
+        <div class="station" id="instrument-listening-station" hidden>
+          <button type="button" class="back-button station-back" id="back-to-detective">Zpět k Hudebnímu detektivovi</button>
+          <p class="station-label">Úkol 6 z 6</p>
+          <h2 id="instrument-listening-title" tabindex="-1">Poznejte nástroj podle poslechu</h2>
+          <p>Pusťte si šest zvukových ukázek. U každé vyberte nástroj, který slyšíte. Každou ukázku si můžete pustit znovu.</p>
+          <form id="instrument-listening-form" novalidate>
+            <div class="recordings-grid" id="instrument-listening-grid"></div>
+            <p class="feedback" id="instrument-listening-media-status" role="status"></p>
+            <button type="submit" class="primary-button" id="check-instrument-listening" disabled>Zkontrolovat nástroje</button>
+            <p class="feedback" id="instrument-listening-feedback" role="status"></p>
+          </form>
+          <section class="number-panel" id="instrument-listening-number-panel" aria-labelledby="instrument-listening-number-title" hidden>
+            <h3 id="instrument-listening-number-title">Tajné číslo</h3>
+            <p id="instrument-listening-clue">Podívejte se na čísla u správně určených nástrojů. Sečtěte čísla nástrojů z první, třetí a šesté ukázky.</p>
+            <form id="instrument-listening-number-form" novalidate>
+              <label for="instrument-listening-number">Výsledek</label>
+              <input id="instrument-listening-number" inputmode="numeric" autocomplete="off" aria-describedby="instrument-listening-clue" required>
+              <button type="submit" class="primary-button" id="check-instrument-listening-number">Ověřit tajné číslo</button>
+              <p class="feedback" id="instrument-listening-number-feedback" role="status"></p>
+            </form>
+            <button type="button" class="primary-button" id="open-finale" hidden>Přejít do finále</button>
+          </section>
+        </div>
+        <div class="station" id="finale-station" hidden>
+          <div id="finale-puzzle">
+            <button type="button" class="back-button station-back" id="back-to-instrument-listening">Zpět k poslechu nástrojů</button>
+            <p class="station-label">Stanoviště 7 · Finále</p>
+            <h2 id="finale-title" tabindex="-1">Ztracená nahrávka</h2>
+            <p>Převeďte získaná čísla na písmena. Čtěte je ve stejném pořadí a zadejte heslo.</p>
+
+            <ol class="found-numbers finale-numbers" id="finale-numbers" aria-label="Získaná tajná čísla v pořadí"></ol>
+            <section aria-labelledby="finale-alphabet-title">
+              <h3 id="finale-alphabet-title">Převodní tabulka</h3>
+              <dl class="finale-alphabet" id="finale-alphabet"></dl>
+            </section>
+
+            <form id="finale-password-form" class="number-panel" novalidate>
+              <label for="finale-password">Heslo</label>
+              <input id="finale-password" name="finale-password" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+              <button type="submit" class="primary-button" id="unlock-finale-video">Odemknout nahrávku</button>
+              <p class="feedback" id="finale-password-feedback" role="status"></p>
+            </form>
+
+            <section class="finale-reveal" id="finale-reveal" aria-labelledby="finale-video-title" hidden>
+              <h3 id="finale-video-title" tabindex="-1">Odemčená nahrávka</h3>
+              <video id="finale-video" aria-label="Ztracená nahrávka" controls playsinline preload="metadata"
+                     controlslist="nodownload" hidden></video>
+              <p class="finale-video-placeholder" id="finale-video-placeholder" role="status">Video se načítá…</p>
+
+              <form class="number-panel" id="finale-artist-form" aria-labelledby="finale-artist-title" novalidate>
+                <h3 id="finale-artist-title">Kdo je interpretem ztracené nahrávky?</h3>
+                <div class="finale-artist-fields" id="finale-artist-fields"></div>
+                <button type="submit" class="primary-button" id="check-finale-artist" disabled>Ověřit interpreta</button>
+                <p class="feedback" id="finale-artist-feedback" role="status"></p>
+              </form>
+            </section>
+          </div>
+
+          <section class="finale-victory" id="finale-victory" aria-labelledby="finale-victory-title" hidden>
+            <span class="finale-trophy" aria-hidden="true">🏆</span>
+            <h2 id="finale-victory-title" tabindex="-1">HURÁ!</h2>
+            <p class="finale-victory-status">Mise úspěšně splněna!</p>
+            <p>Odhalili jste tajemného interpreta a zachránili ztracenou nahrávku.</p>
+            <button type="button" class="back-button" id="retry-finale">Zkusit znovu</button>
+            <div class="finale-confetti" id="finale-confetti" aria-hidden="true"></div>
+          </section>
+        </div>
+        <aside class="progress" aria-labelledby="progress-title">
+          <h3 id="progress-title">Průběh pátrání</h3>
+          <p>Získaná tajná čísla <strong id="number-count">0 ze 6</strong></p>
+          <ol class="found-numbers" id="found-numbers" aria-label="Získaná tajná čísla v pořadí" hidden></ol>
+          <ol class="task-list">
+            <li id="archive-step" aria-current="step"><span>Hudební archiv</span><strong id="archive-step-status">Odemčeno</strong></li>
+            <li id="rhythm-step"><span>Notový trezor</span><strong id="rhythm-step-status">Zamčeno</strong></li>
+            <li id="recordings-step"><span>Ztracené zvukové nahrávky</span><strong id="recordings-step-status">Zamčeno</strong></li>
+            <li id="message-step"><span>Zachycená rytmická zpráva</span><strong id="message-step-status">Zamčeno</strong></li>
+            <li id="detective-step"><span>Hudební detektiv</span><strong id="detective-step-status">Zamčeno</strong></li>
+            <li id="instrument-listening-step"><span>Poslech nástrojů</span><strong id="instrument-listening-step-status">Zamčeno</strong></li>
+            <li id="finale-step"><span>Finále</span><strong id="finale-step-status">Zamčeno</strong></li>
+          </ol>
+          <button type="button" class="restart-button" id="restart-game">Začít od začátku</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
